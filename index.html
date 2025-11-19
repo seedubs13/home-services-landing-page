@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>We Know a Guy Home Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Home services concierge for busy homeowners. One call for all your home repair and maintenance needs.">
+  <style>
+    :root {
+      --accent: #ff7a1a; /* orange */
+      --dark: #222222;
+      --light: #f7f7f7;
+      --max-width: 1100px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    body { color: #333; background-color: #ffffff; line-height: 1.5; }
+    header { border-bottom: 1px solid #e5e5e5; position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.98); backdrop-filter: blur(8px); }
+    .nav { max-width: var(--max-width); margin: 0 auto; padding: 0.8rem 1.25rem; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 700; font-size: 1.1rem; color: var(--dark); }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.25rem; font-size: 0.95rem; }
+    .nav-links a { text-decoration: none; color: #555; }
+    .nav-links a:hover { color: var(--accent); }
+    .btn { display: inline-block; padding: 0.7rem 1.2rem; border-radius: 999px; border: 1px solid transparent; font-size: 0.95rem; text-decoration: none; cursor: pointer; transition: background 0.2s ease,color 0.2s ease,border-color 0.2s ease, transform 0.1s ease; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { transform: translateY(-1px); background: #ff8e3a; }
+    .btn-outline { border-color: var(--accent); color: var(--accent); background: transparent; }
+    .btn-outline:hover { background: rgba(255,122,26,0.06); }
+    main { max-width: var(--max-width); margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    .hero { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,2.5fr); gap: 2rem; align-items: center; padding: 2.5rem 0 2rem; }
+    .hero-eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.78rem; color: #888; margin-bottom: 0.4rem; }
+    .hero h1 { font-size: clamp(2.1rem,3vw + 1.2rem,3.1rem); line-height: 1.1; margin-bottom: 0.9rem; color: var(--dark); }
+    .hero h1 span { color: var(--accent); }
+    .hero-sub { font-size: 1rem; color: #555; margin-bottom: 1.3rem; max-width: 35rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center; margin-bottom: 1rem; }
+    .hero-note { font-size: 0.85rem; color: #777; }
+    .hero-card { background: var(--light); border-radius: 1rem; padding: 1.2rem 1rem; font-size: 0.9rem; }
+    .hero-card h3 { font-size: 0.95rem; margin-bottom: 0.5rem; }
+    .hero-list { list-style: none; }
+    .hero-list li { display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.4rem; }
+    .hero-badge { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--accent); margin-top: 0.25rem; flex-shrink: 0; }
+    section { padding: 2rem 0 0; }
+    section h2 { font-size: 1.6rem; margin-bottom: 0.4rem; color: var(--dark); }
+    .section-tagline { font-size: 0.9rem; color: #777; margin-bottom: 1.2rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.4rem; margin-top: 0.6rem; }
+    .card { border-radius: 1rem; border: 1px solid #eee; padding: 1rem 1rem 1.05rem; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .card p { font-size: 0.9rem; color: #555; margin-bottom: 0.45rem; }
+    .card ul { list-style: none; padding-left: 0; margin-top: 0.2rem; }
+    .card ul li { font-size: 0.88rem; color: #555; margin-bottom: 0.25rem; }
+    .pill { display: inline-block; font-size: 0.75rem; padding: 0.25rem 0.55rem; border-radius: 999px; background: rgba(255,122,26,0.07); color: var(--accent); margin-bottom: 0.5rem; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 1.4rem; margin-top: 1rem; }
+    .price-card { border-radius: 1rem; border: 1px solid #eee; padding: 1.1rem 1rem 1.3rem; background: linear-gradient(to bottom right, #ffffff, #fff9f2); }
+    .price-card.featured { border-color: var(--accent); box-shadow: 0 6px 16px rgba(0,0,0,0.06); }
+    .price-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem; }
+    .price-name { font-weight: 600; }
+    .price-amount { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+    .price-amount span { font-size: 0.8rem; font-weight: 400; color: #777; }
+    .price-note { font-size: 0.8rem; color: #777; margin-bottom: 0.5rem; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr); gap: 1.6rem; margin-top: 1rem; }
+    form { display: grid; gap: 0.75rem; }
+    label { font-size: 0.85rem; color: #555; display: block; margin-bottom: 0.25rem; }
+    input, textarea { width: 100%; padding: 0.6rem 0.7rem; border-radius: 0.6rem; border: 1px solid #ddd; font-size: 0.9rem; }
+    textarea { min-height: 80px; resize: vertical; }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(255,122,26,0.16); }
+    .contact-aside { font-size: 0.9rem; color: #555; }
+    .contact-aside p + p { margin-top: 0.5rem; }
+    footer { border-top: 1px solid #eee; padding: 1.3rem 1.25rem 1.6rem; font-size: 0.8rem; color: #777; text-align: center; }
+    footer a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 800px) {
+      .nav { flex-wrap: wrap; gap: 0.75rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 1.6rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">
+        We Know a <span>Guy</span>
+      </div>
+      <div class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Get started</a>
+      </div>
+      <a href="#contact" class="btn btn-outline">Join the waitlist</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">Home services concierge • Cincinnati</div>
+        <h1>No more guessing who to call. One trusted <span>home guide</span>.</h1>
+        <p class="hero-sub">
+          Home repairs feel opaque and stressful. For a flat monthly fee, We Know a Guy is your single point of contact and advocate—so you’re not left wondering if it’s the right contractor, the right price, or if you’re being taken advantage of.
+        </p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Request early access</a>
+          <a href="#how" class="btn btn-outline">See how it works</a>
+        </div>
+        <p class="hero-note">
+          You pay contractors directly; we stand in your corner, vetting, coordinating, and sanity-checking the plan.
+        </p>
+      </div>
+      <div>
+        <div class="hero-card">
+          <h3>Perfect for homeowners who are tired of feeling in the dark:</h3>
+          <ul class="hero-list">
+            <li>
+              <span class="hero-badge"></span>
+              <span>Don’t have time to chase three quotes every time something breaks.</span>
+            </li>
+            <li>
+              <span class="hero-badge"></span>
+              <span>Want vetted, insured pros they can actually trust in their home.</span>
+            </li>
+            <li>
+              <span class="hero-badge"></span>
+              <span>Travel often or own rental property and need someone local in their corner.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pain points section -->
+    <section>
+      <h2>Why home repairs feel so stressful</h2>
+      <p class="section-tagline">It’s not just the leak or the noise—it’s the uncertainty.</p>
+      <ul class="hero-list">
+        <li><span class="hero-badge"></span><span>“Who do I even call?”</span></li>
+        <li><span class="hero-badge"></span><span>“Is this a fair price?”</span></li>
+        <li><span class="hero-badge"></span><span>“Am I being taken advantage of?”</span></li>
+      </ul>
+    </section>
+
+    <!-- How it works -->
+    <section id="how">
+      <h2>How it works</h2>
+      <p class="section-tagline">A simple, human-first way to manage every repair and project.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="pill">Step 1</div>
+          <h3>You become a member</h3>
+          <p>Sign up for a flat monthly fee and tell us a bit about your home and priorities.</p>
+          <ul>
+            <li>We capture basic details on your home.</li>
+            <li>You get a dedicated text/phone number to reach us.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="pill">Step 2</div>
+          <h3>Something breaks (or you plan ahead)</h3>
+          <p>You text or call us with the issue, timeline, and any photos.</p>
+          <ul>
+            <li>We assess urgency and clarify the scope.</li>
+            <li>We pick the right contractor from our vetted network.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="pill">Step 3</div>
+          <h3>We coordinate & follow up</h3>
+          <p>We schedule the visit, share details with everyone, and check in afterward.</p>
+          <ul>
+            <li>You pay the contractor directly for the work.</li>
+            <li>We collect feedback and continually refine your “home team.”</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <h2>What we handle</h2>
+      <p class="section-tagline">If it touches your home, we probably know a guy.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Everyday repairs</h3>
+          <p>Quick fixes, small headaches, and “I’ll get to it someday” jobs.</p>
+          <ul>
+            <li>Plumbing leaks & clogs</li>
+            <li>Electrical issues & fixture installs</li>
+            <li>HVAC service & troubleshooting</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Maintenance & safety</h3>
+          <p>Stay ahead of problems with proactive care.</p>
+          <ul>
+            <li>Seasonal HVAC tune-ups</li>
+            <li>Gutter cleaning & exterior checks</li>
+            <li>Smoke/CO detector updates, locks, and more</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Special projects</h3>
+          <p>Larger projects where you want a guide.</p>
+          <ul>
+            <li>Painting & flooring</li>
+            <li>Small remodels & upgrades</li>
+            <li>Outdoor projects & landscaping</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <h2>Simple, transparent pricing</h2>
+      <p class="section-tagline">Founding members get locked-in rates for life.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-header">
+            <div class="price-name">Essentials</div>
+            <div class="price-amount">$25<span>/mo</span></div>
+          </div>
+          <p class="price-note">For single-family homes that want a trusted first call.</p>
+          <ul>
+            <li>Unlimited coordination of vetted contractors</li>
+            <li>Standard business hours support</li>
+            <li>Post-visit check-ins and feedback</li>
+          </ul>
+        </div>
+        <div class="price-card featured">
+          <div class="price-header">
+            <div class="price-name">Premium</div>
+            <div class="price-amount">$50<span>/mo</span></div>
+          </div>
+          <p class="price-note">For busy families and out-of-town owners who want extra help.</p>
+          <ul>
+            <li>Everything in Essentials</li>
+            <li>Priority scheduling for urgent issues</li>
+            <li>Option for on-site meet & greet (subject to availability)</li>
+          </ul>
+        </div>
+      </div>
+      <p class="hero-note" style="margin-top: 0.75rem;">
+        Pricing is a placeholder for launch. Final plans and coverage area will be confirmed with founding members.
+      </p>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Join the early access list</h2>
+      <p class="section-tagline">Tell us a bit about you and your home, and we’ll reach out before we open wider.</p>
+      <div class="contact-grid">
+        <form>
+          <div>
+            <label for="name">Name</label>
+            <input id="name" type="text" name="name" placeholder="Jane Homeowner">
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" placeholder="you@example.com">
+          </div>
+          <div>
+            <label for="location">Neighborhood / City</label>
+            <input id="location" type="text" name="location" placeholder="Cincinnati area">
+          </div>
+          <div>
+            <label for="details">What kind of help do you need most?</label>
+            <textarea id="details" name="details" placeholder="E.g., older home with recurring HVAC issues and small projects."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Request early access</button>
+          <!-- Hook this form up to your email/CRM provider later -->
+        </form>
+        <div class="contact-aside">
+          <p><strong>Launching soon in Cincinnati.</strong></p>
+          <p>
+            We’re starting with a limited group of founding members so we can deliver white-glove service
+            and refine our contractor network.
+          </p>
+          <p>
+            Share your info and we’ll follow up with next steps, coverage details, and timing. No spam, ever.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> We Know a Guy Home Services • All rights reserved.
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
